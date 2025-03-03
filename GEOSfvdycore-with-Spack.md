@@ -575,3 +575,14 @@ if ( $NCPUS != NULL ) then
 ```
  
 and change.
+
+#### Running the model
+
+You can then run the script as either:
+```
+./fv3.j
+```
+if on an interactive allocation or with your job scheduler, e.g.:
+```
+sbatch fv3.j
+```
