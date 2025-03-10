@@ -261,7 +261,7 @@ face of the cubed-sphere grid. So, a resolution of 48 (also called `c48`)
 means there are 48 cells in the x and y directions of each face resulting
 in a total of 48x48x6 = 13824 cells in the full grid.
 
-The veritcal resolution is the number of levels in the model.
+The vertical resolution is the number of levels in the model.
 
 Technically, any value of horizontal (`IM`) and vertical (`LM`) can be used
 with the GEOSfvdycore standalone as it needs no input files, but
