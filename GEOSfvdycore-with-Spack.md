@@ -246,31 +246,29 @@ This is just mainly used in History output. Again, anything will be fine.
 
 #### Model Resolution
 
-Next up is the horizontal and vertical resolution:
+Next up is the horizontal and vertical resolution.
 
-```bash
-Enter the Horizontal Resolution: IM (Default: 48)
-48
-Enter the Vertical Resolution: LM (Default: 181)
-181
-```
+##### Horizontal Resolution
 
-These are used to set the resolution of the experiment. The horizontal
+First is the horizontal resolution of the experiment. The horizontal
 resolution is the number of cells in the x and y directions of each 
 face of the cubed-sphere grid. So, a resolution of 48 (also called `c48`)
 means there are 48 cells in the x and y directions of each face resulting
 in a total of 48x48x6 = 13824 cells in the full grid.
 
-The vertical resolution is the number of levels in the model.
 
-Technically, any value of horizontal (`IM`) and vertical (`LM`) can be used
-with the GEOSfvdycore standalone as it needs no input files, but
-typical values are:
+```bash
+Enter the Horizontal Resolution: IM (Default: 48)
+48
+```
+
+Typical values for the horizontal (`IM`) resolution 
+with the GEOSfvdycore standalone are:
 
 * `IM`: 48, 90, 180, 360, 720, 1440, 2880
-* `LM`: 72, 91, 181
 
-These values are the resolutions run by the full GEOSgcm model.
+Note: Technically, any value of `IM` can be used with the GEOSfvdycore standalone
+as it needs no input files, but these are the values run by the full GEOSgcm model.
 
 The horizontal resolution will also determine the default `FV_NX` and `FV_NY`
 values set in `fv3.j` (where `FV_NY` = `FV_NX * 6`) and the total
@@ -296,6 +294,24 @@ must make sure you have enough memory. If you run with too
 many cores, you might crash out in the dynamic core as the
 cubed-sphere dynamics requires at least 3 cells in the x and y
 directions per MPI process.
+
+##### Vertical Resolution
+
+The next question is the vertical resolution of the experiment:
+
+```bash
+Enter the Vertical Resolution: LM (Default: 181)
+181
+```
+
+Like the horizontal resolution, *technically* any value can be used, but
+if you use a value that is not one of the standard values, you would need
+to provide a set of inputs that are not simple to calculate. As such, we
+recommend using only:
+
+* `LM`: 72, 91, 181
+
+and the default of 181 is the standard value for the GEOSgcm.
 
 #### IOSERVER
 
