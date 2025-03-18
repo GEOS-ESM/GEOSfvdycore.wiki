@@ -130,6 +130,30 @@ but time has not been invested to determine the actual issue.
 NOTE: GEOSfvdycore does not have a strong dependence on the C and C++ compiler, we mainly focus
 on Fortran compilers in our testing.
 
+##### Possible changes for Open MPI and SLURM
+
+Some testing with Open MPI as found that the following variants might be useful or even
+need for `packages.yaml` on systems using SLURM. For example using Open MPI 4.1:
+
+```yaml
+  openmpi:
+    require:
+    - "@4.1.8"
+    - "%gcc@14.2.0"
+    buildable: True
+    variants: +legacylaunchers +internal-hwloc +internal-libevent +internal-pmix schedulers=slurm fabrics=ucx
+  slurm:
+    buildable: False
+    externals:
+    - spec: slurm@23.11.10
+      prefix: /usr
+  ucx:
+    variants: "+thread_multiple +cma +rc +ud +dc +mlx5_dv +ib_hw_tm +dm"
+```
+
+NOTE: You will probably want to change the SLURM external spec to match the version
+of SLURM on your system.
+
 ### repos.yaml
 
 We need an additional repo that has the recipe `package.py` file for GEOSfvdycore.
