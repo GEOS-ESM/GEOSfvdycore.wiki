@@ -138,7 +138,7 @@ need for `packages.yaml` on systems using SLURM. For example using Open MPI 4.1:
 ```yaml
   openmpi:
     require:
-    - "@4.1.8"
+    - "@4.1.7"
     - "%gcc@14.2.0"
     buildable: True
     variants: +legacylaunchers +internal-hwloc +internal-libevent +internal-pmix schedulers=slurm fabrics=ucx
