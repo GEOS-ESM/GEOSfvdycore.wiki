@@ -148,11 +148,16 @@ need for `packages.yaml` on systems using SLURM. For example using Open MPI 4.1:
     - spec: slurm@23.11.10
       prefix: /usr
   ucx:
-    variants: "+thread_multiple +cma +rc +ud +dc +mlx5_dv +ib_hw_tm +dm"
+    buildable: False
+    externals:
+    - spec: ucx@1.18.0
+      prefix: /usr
 ```
 
-NOTE: You will probably want to change the SLURM external spec to match the version
+NOTE 1: You will probably want to change the SLURM and UCX external specs to match the version
 of SLURM on your system.
+NOTE 2: Testing has found that the system UCX is about the only "good" way we have found for Open MPI to see
+things like Infiniband interfaces (e.g., `mlx5_0`).
 
 ### repos.yaml
 
