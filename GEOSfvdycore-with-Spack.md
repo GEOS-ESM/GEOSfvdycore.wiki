@@ -99,6 +99,25 @@ This not only hardcodes the compiler and MPI stack (see below), but also the def
 variants for packages Spack will build. This eases the spack commands that will be
 used later (for convenience).
 
+#### Spack 1.0 Differences
+
+Spack is currently undergoing a change in how it handles compilers. As such `packages.yaml` (seen above)
+used to need:
+
+```yaml
+packages:
+  all:
+    compiler: [gcc@=14.2.0]
+```
+but that now generates warnings from Spack like:
+```
+==> Warning: The packages:all:compiler preference has been deprecated in Spack v1.0, and is currently ignored. It will be removed from config in Spack v1.2.
+```
+
+Moreover, Spack used to use a file called `~/.spack/linux/compilers.yaml` to manage compilers. That is now defunct. Compiler information
+is controlled in `packages.yaml` now.
+
+
 #### Compiler and MPI
 
 As seen above, the `packages.yaml` file is used to configure the packages that are available to spack. 
@@ -208,6 +227,8 @@ You then also need to tell Spack where the compiler is with:
 spack compiler find $(spack location -i gcc@14.2.0)
 ```
 
+When you do that, you'll see it in the `~/.spack/packages.yaml` file.
+
 ### With system package manager
 
 If your system has GCC 14.2.0, you can instead just install it via
@@ -217,12 +238,9 @@ your system package manager. Then you can run:
 spack compiler find
 ```
 
-might find it. You can check by running:
-
-```bash
-spack config get compilers
-```
-and it will output what is in `~/.spack/linux/compilers.yaml`.
+might find it. You can check if it found it by looking at
+`~/.spack/packages.yaml` and there should be entries
+for `gcc`
 
 ## Install GEOSfvdycore
 
