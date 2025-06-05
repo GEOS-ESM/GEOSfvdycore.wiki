@@ -251,13 +251,18 @@ At some point, `gcc@14.2.0` was marked as Deprecated by spack. As such, when you
           required because gcc@14.2.0 requested explicitly
 ```
 
-There are two "solutions" for this:
+There are three "solutions" for this:
 
 1. You can install `gcc@14.2.0` as a deprecated package with
 ```
 spack install --deprecated gcc@14.2.0
 ```
-2. You can move to `gcc@14.3.0` as that is now the "preferred" GCC 14 version:
+2. You can tell spack to allow deprecated packages by editing/creating a file called `~/.spack/config.yaml` and adding:
+```yaml
+config:
+  deprecated: true
+```
+3. You can move to `gcc@14.3.0` as that is now the "preferred" GCC 14 version:
 ```
 spack install gcc@14.3.0
 ```
