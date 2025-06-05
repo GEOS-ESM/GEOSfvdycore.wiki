@@ -229,6 +229,39 @@ spack compiler find $(spack location -i gcc@14.2.0)
 
 When you do that, you'll see it in the `~/.spack/packages.yaml` file.
 
+#### Issues installing GCC 14.2.0 with spack
+
+At some point, `gcc@14.2.0` was marked as Deprecated by spack. As such, when you try to install you might see something like:
+```
+==> Error: failed to concretize `gcc@14.2.0` for the following reasons:
+     1. Cannot satisfy 'gcc@14.2.0'
+        required because gcc@14.2.0 requested explicitly
+     2. Cannot satisfy 'gcc@14.2.0'
+     3. Cannot satisfy 'gcc@=11.5.0' and 'gcc@14.2.0
+        required because gcc@14.2.0 requested explicitly
+        required because gcc available as external when satisfying gcc@=11.5.0 languages:='c,c++,fortran'
+          required because gcc@14.2.0 requested explicitly
+     4. Cannot satisfy 'gcc@11.3:' and 'gcc@14.2.0
+        required because gcc@14.2.0 requested explicitly
+        required because @11.3: is a requirement for package gcc
+          required because gcc available as external when satisfying gcc@=11.5.0 languages:='c,c++,fortran'
+            required because gcc@14.2.0 requested explicitly
+          required because gcc@14.2.0 requested explicitly
+```
+
+There are two "solutions" for this:
+
+1. You can install `gcc@14.2.0` as a deprecated package with
+```
+spack install --deprecated gcc@14.2.0
+```
+2. You can move to `gcc@14.3.0` as that is now the "preferred" GCC 14 version:
+```
+spack install gcc@14.3.0
+```
+NOTE: If you choose the `gcc@14.3.0` path, then everywhere in this document you see a reference to `gcc@14.2.0` use `gcc@14.3.0`
+
+
 ### With system package manager
 
 If your system has GCC 14.2.0, you can instead just install it via
