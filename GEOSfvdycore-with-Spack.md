@@ -4,7 +4,9 @@ This document outlines how to install GEOSfvdycore using Spack.
 
 Note: in this example, we will be using the `gcc@14.2.0` compiler. This is being chosen
 mainly due to odd behavior currently seen in testing with the Intel oneAPI compilers
-and Spack.
+and Spack. 
+
+Note 2: In recent versions of spack, `gcc@14.2.0` was marked as "deprecated". In a [section below](https://github.com/GEOS-ESM/GEOSfvdycore/wiki/GEOSfvdycore-with-Spack#issues-installing-gcc-1420-with-spack), we talk about this. If installing `gcc@14.2.0` has issues, you can use `gcc@14.3.0` or install `gcc@14.2.0` as a deprecated package.
 
 ## Cloning Spack
 
