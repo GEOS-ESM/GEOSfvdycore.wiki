@@ -203,6 +203,9 @@ repos:
 - /home/ubuntu/geosesm-spack/spack_repo/geosesm
 ```
 
+where, of course, the path for your `$HOME` might be different.
+
+
 #### Updating geosesm-spack
 
 It's possible changes might be made to the geosesm-spack repo as time
